@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+build/
+*.apk
+*.aab
+*.ap_
+*.dex
+.gradle/
+local.properties
+
+# Secrets & environment files (NEVER commit)
+.env
+.env.*
+*.pem
+*.key
+*.jks
+*.keystore
+google-services.json
+secrets/
+
+# Logs & local state
+*.log
+receipts/
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.iml

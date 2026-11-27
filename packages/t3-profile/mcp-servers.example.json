@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "keystoneos-phone": {
+      "command": "node",
+      "args": ["/path/to/keystone-os/packages/phone-mcp/dist/index.js"],
+      "env": {
+        "PHONE_DRIVER": "daemon-ws",
+        "PHONE_DAEMON_URL": "ws://127.0.0.1:8765/rpc",
+        "PHONE_DAEMON_TOKEN": "${KEYSTONEOS_DAEMON_TOKEN}"
+      }
+    },
+    "keystone": {
+      "type": "http",
+      "url": "https://keystonecloud.ai/mcp",
+      "headers": {
+        "Authorization": "Bearer ${KEYSTONE_API_TOKEN}"
+      }
+    }
+  }
+}
