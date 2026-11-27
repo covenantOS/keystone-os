@@ -1,7 +1,10 @@
 package ai.keystoneos.daemon
 
 import android.accessibilityservice.AccessibilityService
+import android.accessibilityservice.GestureDescription
+import android.graphics.Path
 import android.graphics.Rect
+import android.os.Bundle
 import android.view.accessibility.AccessibilityEvent
 import android.view.accessibility.AccessibilityNodeInfo
 import java.util.concurrent.CopyOnWriteArrayList
@@ -34,13 +37,16 @@ data class RecordedStep(
 )
 
 /**
- * Provides semantic UI tree snapshots (avoiding brittle coordinate guessing)
- * and "Show It Once" workflow recording directly from Android Accessibility events.
+ * Provides semantic UI tree snapshots (avoiding brittle coordinate guessing),
+ * gesture/text fallback when Shizuku is inactive, and "Show It Once" workflow recording.
  */
 class AgentAccessibilityService : AccessibilityService() {
 
     private val isRecording = AtomicBoolean(false)
     private val recordedSteps = CopyOnWriteArrayList<RecordedStep>()
+
+    @Volatile
+    private var lastNodes: Map<String, SemanticNode> = emptyMap()
 
     override fun onServiceConnected() {
         super.onServiceConnected()
@@ -86,6 +92,48 @@ class AgentAccessibilityService : AccessibilityService() {
         return recordedSteps.toList()
     }
 
+    fun findCachedNode(ref: String): SemanticNode? = lastNodes[ref]
+
+    fun foregroundPackage(): String? = rootInActiveWindow?.packageName?.toString()
+
+    fun tapCoordinates(x: Float, y: Float): Boolean {
+        val path = Path().apply { moveTo(x, y) }
+        val stroke = GestureDescription.StrokeDescription(path, 0L, 40L)
+        return dispatchGesture(GestureDescription.Builder().addStroke(stroke).build(), null, null)
+    }
+
+    fun swipeCoordinates(
+        startX: Float,
+        startY: Float,
+        endX: Float,
+        endY: Float,
+        durationMs: Long = 300L
+    ): Boolean {
+        val path = Path().apply {
+            moveTo(startX, startY)
+            lineTo(endX, endY)
+        }
+        val stroke = GestureDescription.StrokeDescription(path, 0L, durationMs.coerceAtLeast(50L))
+        return dispatchGesture(GestureDescription.Builder().addStroke(stroke).build(), null, null)
+    }
+
+    fun typeIntoFocused(text: String): Boolean {
+        val focused = findFocus(AccessibilityNodeInfo.FOCUS_INPUT) ?: return false
+        val args = Bundle().apply {
+            putCharSequence(AccessibilityNodeInfo.ACTION_ARGUMENT_SET_TEXT_CHARSEQUENCE, text)
+        }
+        return focused.performAction(AccessibilityNodeInfo.ACTION_SET_TEXT, args)
+    }
+
+    fun sendGlobalKey(keycode: String): Boolean {
+        return when (keycode.uppercase()) {
+            "HOME" -> performGlobalAction(GLOBAL_ACTION_HOME)
+            "BACK" -> performGlobalAction(GLOBAL_ACTION_BACK)
+            "RECENTS" -> performGlobalAction(GLOBAL_ACTION_RECENTS)
+            else -> false
+        }
+    }
+
     fun dumpSemanticTree(): List<SemanticNode> {
         val root = rootInActiveWindow ?: return emptyList()
         val out = mutableListOf<SemanticNode>()
@@ -122,6 +170,7 @@ class AgentAccessibilityService : AccessibilityService() {
         }
 
         walk(root)
+        lastNodes = out.associateBy { it.ref }
         return out
     }
 

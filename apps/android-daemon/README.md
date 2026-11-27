@@ -11,6 +11,14 @@ Privileged on-device Android daemon (no root required) that gives AI agents stru
 | `FluidPillOverlay.kt` | Jetpack Compose floating status pill inspired by ColorOS Fluid Cloud — shows live agent tasks & 1-tap Approve / Deny / Stop |
 | `AndroidManifest.xml` | Declares AccessibilityService, NotificationListenerService, ForegroundService, and Shizuku integration |
 
+## Build the Debug APK
+
+```bash
+cd apps/android-daemon
+./gradlew assembleDebug
+# Output: app/build/outputs/apk/debug/app-debug.apk
+```
+
 ## Transport Modes
 
 1. **Local / Tailscale Direct:** Runs an authenticated local WebSocket RPC server (`ws://<ip>:8765/rpc`) for on-device T3 Code (AVF Linux VM / Termux) or Tailscale-connected computers.

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">KeystoneOS</string>
+    <string name="accessibility_description">Enables KeystoneOS semantic UI trees, Ghost Display control, and Show It Once skill recording.</string>
+</resources>
