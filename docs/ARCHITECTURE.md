@@ -6,11 +6,11 @@ This project turns Android into a first-class **AI-native operating system** wit
 
 There are three planes:
 
-1. **Execution & Orchestration Plane (Forked T3 Code + Official CLIs)**
+1. **Execution & Orchestration Plane (Keystone Code + Official CLIs)**
    - Runs official, unmodified agent CLIs (`claude`, `codex`, `antigravity`, `gemini`, etc.) using the user's own subscriptions or API keys.
    - Runs in two seamless modes:
      - **On-Device:** Inside Android's hardware-accelerated **AVF Debian VM** (Android 15/16+) or **Termux/Ubuntu**.
-     - **Remote / Cloud:** On **Keystone Compute** or the user's own Mac/Linux/Windows machine.
+     - **Remote / Cloud:** On **Keystone Computers** or the user's own Mac/Linux/Windows machine.
 2. **Protocol & Connectivity Plane (`packages/phone-mcp` + Keystone)**
    - Exposes every phone capability as a typed **MCP tool** (`phone.*`).
    - Supports three transports:
@@ -42,11 +42,13 @@ Every `phone.*` tool call passes through the **Policy Gate** before touching the
 
 ---
 
-## 3. T3 Code Fork Integration
+## 3. Keystone Code & Keystone Cloud Suite Integration
+
+KeystoneOS (`keystonecloud.ai/os`) is the open-source AI-native Android OS and phone MCP layer in the **Keystone Cloud** suite — alongside **Keystone Computers** (cloud machines), **Keystone Code** (our T3 Code fork for desktop/cloud coding), and **Keystone Mobile** (companion app for account logins, app/site/customer status, and coding/Swarm sessions).
 
 Rather than building a proprietary chat wrapper or violating provider OAuth terms:
 
-1. Fork **T3 Code** with a lightweight mobile/headless runner profile.
-2. Register `agent-os-phone` (`packages/phone-mcp`) and **Keystone** as default MCP servers in the T3 Code profile.
-3. Users authenticate their own official CLIs (`claude`, `codex`, `antigravity`, etc.) inside T3 Code — either on **Keystone Compute**, their desktop, or directly in the phone's Linux VM.
-4. The phone's **Intent Spotlight** and **Fluid Pill** act as a native mobile frontend to those T3 Code sessions (stream events, approve tool calls, view receipts, switch providers).
+1. Run **Keystone Code** (T3 Code fork) with a lightweight mobile/headless runner profile.
+2. Register `keystoneos-phone` (`packages/phone-mcp`) and **Keystone Cloud** as default MCP servers in the Keystone Code profile.
+3. Users authenticate their own official CLIs (`claude`, `codex`, `antigravity`, etc.) inside Keystone Code — either on **Keystone Computers**, their desktop, or directly in the phone's Linux VM.
+4. The phone's **Intent Spotlight** and **Fluid Pill** act as a native mobile frontend to those Keystone Code sessions (stream events, approve tool calls, view receipts, switch providers).

@@ -146,7 +146,7 @@ class DaemonForegroundService : Service(), LifecycleOwner, SavedStateRegistryOwn
         manager.createNotificationChannel(channel)
         return Notification.Builder(this, CHANNEL_ID)
             .setContentTitle("KeystoneOS Daemon Active")
-            .setContentText("MCP bridge & Fluid Pill ready for T3 Code / Keystone")
+            .setContentText("MCP bridge & Fluid Pill ready for Keystone Code / Keystone Cloud")
             .setSmallIcon(android.R.drawable.stat_notify_sync)
             .setOngoing(true)
             .build()

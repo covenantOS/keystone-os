@@ -11,12 +11,12 @@ Building a full Android ROM on day one is a trap (device trees, camera HALs, Pla
   - `VirtualDisplay` Ghost Display manager.
   - NotificationListener + inline reply + "Show It Once" skill recorder.
   - ColorOS-inspired **Agent Fluid Pill** + **Intent Spotlight** overlay.
-- Outbound WebSocket tunnel to **Keystone** / **Keystone Compute** + local/Tailscale direct mode.
-- Forked **T3 Code** profile pre-wired with `phone-mcp` + Keystone MCP.
+- Outbound WebSocket tunnel to **Keystone Cloud** / **Keystone Computers** + local/Tailscale direct mode.
+- **Keystone Code** (T3 Code fork) profile pre-wired with `phone-mcp` + Keystone Cloud MCP.
 
 ## Phase 2: On-Device Local Runtime (AVF Linux VM)
 - Package a one-tap setup for Android 15/16+ **AVF Debian VM** (and Termux fallback).
-- Run the forked **T3 Code** server + official CLIs (`claude`, `codex`, `antigravity`) directly on the phone with zero external computer needed, while seamlessly bursting heavy jobs to **Keystone Compute**.
+- Run the **Keystone Code** server + official CLIs (`claude`, `codex`, `antigravity`) directly on the phone with zero external computer needed, while seamlessly bursting heavy jobs to **Keystone Computers**.
 - Local SLM (e.g., Qwen/Gemma on NPU) for instant offline notification triage and fast intent routing.
 
 ## Phase 3: Full Custom AOSP Distribution

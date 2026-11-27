@@ -24,4 +24,4 @@ npm test
 echo ""
 echo "[KeystoneOS] Ready!"
 echo "Next: install your official CLIs (e.g. Claude Code, Codex CLI) and sign in with your own accounts."
-echo "Configure your forked T3 Code runner with packages/t3-profile/mcp-servers.example.json."
+echo "Configure Keystone Code (T3 Code fork) with packages/t3-profile/mcp-servers.example.json."

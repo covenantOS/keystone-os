@@ -104,7 +104,7 @@ private fun KeystoneDashboard(
             fontWeight = FontWeight.Bold
         )
         Text(
-            text = "AI-native Android bridge for T3 Code, official CLIs & Keystone Compute",
+            text = "AI-native Android bridge for Keystone Code, official CLIs & Keystone Computers",
             color = Color(0xFF9AA2B1),
             fontSize = 13.sp
         )
@@ -146,7 +146,7 @@ private fun KeystoneDashboard(
                 OutlinedButton(
                     onClick = {
                         DaemonState.showFluidPill(
-                            agentLabel = "Claude Code (T3)",
+                            agentLabel = "Claude Code (Keystone Code)",
                             statusText = "Waiting for confirmation",
                             approvalTitle = "Send SMS reply to Mike?",
                             approvalDetail = "“On my way, be there in 10 minutes.”"

@@ -11,7 +11,7 @@ import java.util.concurrent.TimeUnit
 import java.util.concurrent.atomic.AtomicBoolean
 
 /**
- * Outbound authenticated WSS reverse tunnel to Keystone / Keystone Compute.
+ * Outbound authenticated WSS reverse tunnel to Keystone Cloud / Keystone Computers.
  * Works cleanly behind carrier CGNAT and survives Wi-Fi <-> 5G handoffs with no open ports.
  */
 class KeystoneTunnelClient(

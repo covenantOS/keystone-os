@@ -7,7 +7,7 @@ import java.net.InetSocketAddress
 
 /**
  * Lightweight local / Tailscale WebSocket RPC server.
- * Validates Bearer token when configured so only authorized T3 Code / MCP clients connect.
+ * Validates Bearer token when configured so only authorized Keystone Code / MCP clients connect.
  */
 class LocalWsServer(
     port: Int,

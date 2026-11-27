@@ -21,5 +21,5 @@ cd apps/android-daemon
 
 ## Transport Modes
 
-1. **Local / Tailscale Direct:** Runs an authenticated local WebSocket RPC server (`ws://<ip>:8765/rpc`) for on-device T3 Code (AVF Linux VM / Termux) or Tailscale-connected computers.
-2. **Keystone Reverse Tunnel:** Initiates an outbound TLS/WSS connection to a user-configured Keystone endpoint so **Keystone Compute** or any Keystone-connected client can invoke `phone.*` MCP tools behind carrier CGNAT.
+1. **Local / Tailscale Direct:** Runs an authenticated local WebSocket RPC server (`ws://<ip>:8765/rpc`) for on-device Keystone Code (AVF Linux VM / Termux) or Tailscale-connected computers.
+2. **Keystone Cloud Reverse Tunnel:** Initiates an outbound TLS/WSS connection to a user-configured Keystone Cloud endpoint so **Keystone Computers** or any Keystone-connected client can invoke `phone.*` MCP tools behind carrier CGNAT.
